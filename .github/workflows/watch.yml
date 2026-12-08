@@ -1,0 +1,41 @@
+name: Cinema seat watcher
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 min (GitHub may start it a few minutes late)
+  workflow_dispatch:          # "Run workflow" button for manual tests
+
+permissions:
+  contents: write             # lets the job save state.json back to the repo
+
+concurrency:
+  group: watcher
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Africa/Cairo        # quiet hours and dates use Egypt time
+      GMAIL_USER: ${{ secrets.GMAIL_USER }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
+      MOVIE_URL: ${{ secrets.MOVIE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check seats
+        run: python watcher.py
+      - name: Save state
+        if: always()
+        run: |
+          if [ -f state.json ] && [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -m "Update seat state"
+            git push
+          fi

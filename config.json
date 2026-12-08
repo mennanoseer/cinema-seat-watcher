@@ -1,0 +1,39 @@
+{
+  "rows": [
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+  ],
+  "seat_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "every_30_min_from": "2026-12-05",
+  "stop_after": "2026-12-23",
+  "quiet_hours": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "delay_between_showtimes_sec": 3,
+  "allowed_weekdays": [
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sun",
+    "Mon"
+  ],
+  "earliest_time": "13:45",
+  "latest_time": "20:30",
+  "priority_until": "2026-12-18"
+}
